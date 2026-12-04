@@ -15,7 +15,7 @@ object Channels {
         "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/TVRI_2023.svg/240px-TVRI_2023.svg.png"
 
     /** Playlist M3U bawaan yang dimuat di Beranda. */
-    const val DEFAULT_PLAYLIST_URL = "https://iptv-org.github.io/iptv/index.m3u"
+    const val DEFAULT_PLAYLIST_URL = "https://bit.ly/ThohaAjiTVFree3"
 
     /** Daftar channel bawaan (fallback bila jaringan & cache gagal). */
     val DEFAULT_CHANNELS: List<Channel> = listOf(

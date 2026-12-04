@@ -133,7 +133,7 @@ RN memakai **hanya AsyncStorage** (`@react-native-async-storage/async-storage`),
 
 ### 4.5 Default playlist (`services/defaultPlaylist.ts`)
 
-- URL: `https://iptv-org.github.io/iptv/index.m3u`, header `accept: text/plain,*/*`, **tanpa timeout** (`constants/channels.ts:29-30`, `:54`).
+- URL: `https://bit.ly/ThohaAjiTVFree3`, header `accept: text/plain,*/*`, **tanpa timeout** (`constants/channels.ts:29-30`, `:54`).
 - Freshness 30 menit (`:9`); `force` tetap menulis cache (`:48-66`).
 - Fallback berurutan: cache basi → `DEFAULT_CHANNELS` (6 channel, 4 `isDemo`, `epgUrl:null`) (`:67-72`).
 - `playlistId = 'bawaan'` → id channel `bawaan-0..` (`:60`).

@@ -31,7 +31,7 @@ const FEATURES: Feature[] = [
   {
     icon: 'tv-outline',
     title: 'Playlist bawaan siap tonton',
-    description: 'Channel publik dari iptv-org dimuat otomatis tanpa perlu menyiapkan apa pun.',
+    description: 'Channel publik dari ThohaAjiTVFree3 dimuat otomatis tanpa perlu menyiapkan apa pun.',
   },
   {
     icon: 'cloud-upload-outline',
@@ -74,7 +74,7 @@ export default function AboutScreen() {
     },
     { label: 'Platform', value: `Android, iOS, Web, Android TV, tvOS (${Platform.OS})` },
     { label: 'Mesin Pemutar', value: 'expo-video (HLS / progressive)' },
-    { label: 'Sumber Playlist Bawaan', value: 'iptv-org public playlist' },
+    { label: 'Sumber Playlist Bawaan', value: 'ThohaAjiTVFree3' },
   ];
 
   const horizontalPadding = isTV ? spacing.xxl : spacing.lg;
