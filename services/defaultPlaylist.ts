@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { DEFAULT_CHANNELS, DEFAULT_PLAYLIST_URL } from '@/constants/channels';
+import { DEFAULT_M3U_CONTENT } from '@/constants/defaultM3uText';
 import type { Channel } from '@/types';
 import { extractEpgUrl, parseM3U } from '@/utils/m3uParser';
 
-const CACHE_KEY = '@iptv_player/default_playlist:v3';
+const CACHE_KEY = '@iptv_player/default_playlist:v4';
 /** Umur cache: 30 menit sebelum mencoba menyegarkan dari jaringan. */
 const STALE_MS = 30 * 60 * 1000;
 
@@ -65,6 +66,11 @@ export async function loadDefaultPlaylist(force = false): Promise<DefaultPlaylis
     await writeCache({ channels, epgUrl, fetchedAt: Date.now() });
     return { channels, epgUrl };
   } catch {
+    const fallbackChannels = parseM3U(DEFAULT_M3U_CONTENT, 'bawaan');
+    const fallbackEpgUrl = extractEpgUrl(DEFAULT_M3U_CONTENT);
+    if (fallbackChannels.length > 0) {
+      return { channels: fallbackChannels, epgUrl: fallbackEpgUrl };
+    }
     if (cached) {
       return { channels: cached.channels, epgUrl: cached.epgUrl ?? null };
     }
