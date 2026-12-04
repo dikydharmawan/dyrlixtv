@@ -18,19 +18,19 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { route: '/', label: 'Beranda', icon: 'tv-outline', activeIcon: 'tv' },
-  { route: '/playlists', label: 'Playlist Saya', icon: 'albums-outline', activeIcon: 'albums' },
+  { route: '/', label: 'Beranda', icon: 'compass-outline', activeIcon: 'compass' },
+  { route: '/playlists', label: 'Playlist Saya', icon: 'film-outline', activeIcon: 'film' },
   {
     route: '/update',
     label: 'Update',
-    icon: 'cloud-download-outline',
-    activeIcon: 'cloud-download',
+    icon: 'sync-outline',
+    activeIcon: 'sync',
   },
   {
     route: '/about',
     label: 'Tentang',
-    icon: 'information-circle-outline',
-    activeIcon: 'information-circle',
+    icon: 'sparkles-outline',
+    activeIcon: 'sparkles',
   },
 ];
 
