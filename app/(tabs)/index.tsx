@@ -84,7 +84,14 @@ export default function HomeScreen() {
   const visibleChannels = useMemo(() => {
     let list = channels;
     if (activeGroup) {
-      list = list.filter((channel) => (channel.group ?? 'Umum') === activeGroup);
+      if (activeGroup === 'Live Event') {
+        list = list.filter((channel) => {
+          const g = (channel.group ?? '').toUpperCase();
+          return g.startsWith('EVENT') || g.includes('CADANGAN EVENT') || g === 'LIVE EVENT';
+        });
+      } else {
+        list = list.filter((channel) => (channel.group ?? 'Umum') === activeGroup);
+      }
     }
     const term = query.trim().toLowerCase();
     if (term) {
@@ -205,12 +212,6 @@ export default function HomeScreen() {
                         Android TV.
                       </Text>
                       <View style={{flexDirection: 'row', gap: spacing.md}}>
-                        <AppButton
-                          title="Tambah Playlist"
-                          icon="add"
-                          large
-                          onPress={() => router.push('/add-playlist')}
-                        />
                         {lastChannelId && channels.find(c => c.id === lastChannelId) ? (
                           <AppButton
                             title="Lanjutkan Terakhir"
@@ -228,7 +229,7 @@ export default function HomeScreen() {
                     <Text
                       style={[styles.sectionTitle, { fontSize: isTV ? fontSize.xl : fontSize.lg }]}
                     >
-                      Channel Bawaan
+                      Channel
                     </Text>
                     {channels.length > 0 ? (
                       <IconButton

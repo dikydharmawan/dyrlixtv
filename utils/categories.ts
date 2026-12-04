@@ -11,7 +11,11 @@ export interface CategorySummary {
 export function summarizeCategories(channels: Channel[]): CategorySummary {
   const counts: Record<string, number> = {};
   for (const channel of channels) {
-    const key = channel.group ?? 'Umum';
+    let key = channel.group ?? 'Umum';
+    const upper = key.toUpperCase();
+    if (upper.startsWith('EVENT') || upper.includes('CADANGAN EVENT')) {
+      key = 'Live Event';
+    }
     counts[key] = (counts[key] ?? 0) + 1;
   }
 
