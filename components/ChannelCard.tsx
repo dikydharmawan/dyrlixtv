@@ -177,17 +177,25 @@ export function ChannelCard({
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     overflow: 'hidden',
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 4,
   },
   pressed: {
     opacity: 0.85,
+    transform: [{ scale: 0.98 }],
   },
   logoWrap: {
     backgroundColor: colors.backgroundAlt,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
   logo: {
     width: '100%',
@@ -199,8 +207,8 @@ const styles = StyleSheet.create({
     right: spacing.sm,
     backgroundColor: colors.accent,
     paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    borderRadius: radius.sm,
+    paddingVertical: 3,
+    borderRadius: radius.md,
   },
   badgeText: {
     color: colors.background,
@@ -220,7 +228,8 @@ const styles = StyleSheet.create({
   },
   name: {
     color: colors.text,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: 0.3,
   },
   nowRow: {
     flexDirection: 'row',
@@ -240,7 +249,7 @@ const styles = StyleSheet.create({
   livePill: {
     backgroundColor: colors.danger,
     paddingHorizontal: spacing.sm,
-    paddingVertical: 1,
+    paddingVertical: 2,
     borderRadius: radius.sm,
   },
   livePillText: {
@@ -257,10 +266,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    marginTop: spacing.xs,
   },
   group: {
     color: colors.textMuted,
-    fontSize: fontSize.sm,
+    fontSize: fontSize.xs,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
     flex: 1,
     marginRight: spacing.sm,
   },
@@ -273,5 +286,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
+    backgroundColor: colors.surfaceAlt,
   },
 });
