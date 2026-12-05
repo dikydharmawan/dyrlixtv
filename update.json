@@ -1,0 +1,8 @@
+{
+  "packageName": "com.dyrlix.player",
+  "versionCode": 16,
+  "versionName": "2.1.0",
+  "apkUrl": "https://github.com/dikydharmawan/dyrlixtv/raw/gh-pages/dyrlix-2.1.0.apk",
+  "notes": "Redesigned UI with OTT Navigator style, updated default playlist URL and embedded M3U channels, normalized Live Event categories, and refined sidebar navigation.",
+  "publishedAt": "2026-12-05T00:00:00.000Z"
+}
